@@ -216,9 +216,9 @@ getGrepResults (char *profileName, Vector *markerList, Vector **grepResultList, 
                 Vector_Create(&vgrepResult);
 
             for (count = 0; count < dataCount; count++) {
-                GrepResult* grepResult = (GrepResult*) malloc(sizeof(GrepResult));
                 cJSON* pSubitem = cJSON_GetArrayItem(dcaMsgArray, count);
                 if (NULL != pSubitem && NULL != pSubitem->child) {
+                    GrepResult* grepResult = (GrepResult*) malloc(sizeof(GrepResult));
                     grepResult->markerName = strdup(pSubitem->child->string);
                     grepResult->markerValue = strdup(pSubitem->child->valuestring);
                     grepResult->trimParameter = false;
