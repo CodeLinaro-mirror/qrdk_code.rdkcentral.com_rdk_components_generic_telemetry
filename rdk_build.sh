@@ -237,7 +237,6 @@ function install()
     cp commonlib/.libs/telemetry2_0_client ${RDK_FSROOT_PATH}/usr/bin/
     cp nativeProtocolSimulator/.libs/t2rbusMethodSimulator ${RDK_FSROOT_PATH}/usr/bin/
     cp commonlib/t2Shared_api.sh ${RDK_FSROOT_PATH}/lib/rdk/
-
 }
 
 # run the logic
