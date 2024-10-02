@@ -828,13 +828,13 @@ T2ERROR protocolSet (Profile *profile, cJSON *jprofileProtocol, cJSON *jprofileH
         profile->t2HTTPDest->URL = strdup(jprofileHTTPURL->valuestring);
         profile->t2HTTPDest->Compression = COMP_NONE; /*in 1911_sprint default none*/
         profile->t2HTTPDest->Method = HTTP_POST; /*1911_sprint default to POST */
+        profile->t2HTTPDest->RequestURIparamList = NULL;
 
         T2Debug("[[profile->t2HTTPDest->URL:%s]]\n", profile->t2HTTPDest->URL);
         T2Debug("[[profile->t2HTTPDest->Compression:%d]]\n", profile->t2HTTPDest->Compression);
         T2Debug("[[profile->t2HTTPDest->Method:%d]]\n", profile->t2HTTPDest->Method);
 
         if(jprofileHTTPRequestURIParameter) {
-
             Vector_Create(&(profile->t2HTTPDest->RequestURIparamList));
             char* href = NULL;
             char* hname = NULL;
@@ -881,6 +881,8 @@ T2ERROR protocolSet (Profile *profile, cJSON *jprofileProtocol, cJSON *jprofileH
 
     if((profile->t2RBUSDest) && (strcmp(jprofileProtocol->valuestring, "RBUS_METHOD") == 0)) {
         profile->t2RBUSDest->rbusMethodName = strdup(jprofileRBUSMethodName->valuestring);
+        profile->t2RBUSDest->rbusMethodParamList = NULL;
+
         T2Debug("[[profile->t2RBUSDest->rbusMethodName:%s]]\n", profile->t2RBUSDest->rbusMethodName);
 
         if(jprofileRBUSMethodParamArr) {
@@ -1126,7 +1128,7 @@ T2ERROR processConfiguration(char** configData, char *profileName, char* profile
     if((strcmp(jprofileProtocol->valuestring, "HTTP") == 0)) {
         profile->t2HTTPDest = (T2HTTP *) malloc(sizeof(T2HTTP));
     }else if ((strcmp(jprofileProtocol->valuestring, "RBUS_METHOD") == 0)){
-        profile->t2RBUSDest = malloc(sizeof(T2RBUS));
+        profile->t2RBUSDest = (T2RBUS *) malloc(sizeof(T2RBUS));
     }
 
     if ( (profile->t2HTTPDest == NULL) && (profile->t2RBUSDest  == NULL) ){

@@ -57,8 +57,8 @@ static void asyncMethodHandler(rbusHandle_t handle, char const* methodName, rbus
 }
 
 T2ERROR sendReportsOverRBUSMethod(char *methodName, Vector* inputParams, char* payload) {
-    if(methodName == NULL || inputParams == NULL || payload == NULL){
-          return T2ERROR_FAILURE;
+    if(methodName == NULL || payload == NULL){
+        return T2ERROR_FAILURE;
     }
     T2Debug("%s ++in\n", __FUNCTION__);
     T2ERROR ret = T2ERROR_FAILURE;
@@ -70,16 +70,18 @@ T2ERROR sendReportsOverRBUSMethod(char *methodName, Vector* inputParams, char* p
 
     rbusObject_Init(&inParams, NULL);
 
-    for( i = 0; i < Vector_Size(inputParams); i++ ) {
-        rbusValue_Init(&value);
-        RBUSMethodParam *rbusMethodParam = (RBUSMethodParam *) Vector_At(inputParams, i);
-        if(rbusMethodParam) {
-            if(rbusMethodParam->name && rbusMethodParam->value) {
-                rbusValue_SetString(value, rbusMethodParam->value);
-                rbusObject_SetValue(inParams, rbusMethodParam->name, value);
+    if(inputParams) {
+        for( i = 0; i < Vector_Size(inputParams); i++ ) {
+            rbusValue_Init(&value);
+            RBUSMethodParam *rbusMethodParam = (RBUSMethodParam *) Vector_At(inputParams, i);
+            if(rbusMethodParam) {
+                if(rbusMethodParam->name && rbusMethodParam->value) {
+                    rbusValue_SetString(value, rbusMethodParam->value);
+                    rbusObject_SetValue(inParams, rbusMethodParam->name, value);
+                }
             }
+            rbusValue_Release(value);
         }
-        rbusValue_Release(value);
     }
 
     // Default parameters associated with a data payload
@@ -129,8 +131,8 @@ T2ERROR sendReportsOverRBUSMethod(char *methodName, Vector* inputParams, char* p
 }
 
 T2ERROR sendCachedReportsOverRBUSMethod(char *methodName, Vector* inputParams, Vector* reportList) {
-    if(methodName == NULL || inputParams == NULL || reportList == NULL){
-          return T2ERROR_FAILURE;
+    if(methodName == NULL || reportList == NULL){
+        return T2ERROR_FAILURE;
     }
     T2Debug("%s ++in\n", __FUNCTION__);
     while(Vector_Size(reportList) > 0) {
