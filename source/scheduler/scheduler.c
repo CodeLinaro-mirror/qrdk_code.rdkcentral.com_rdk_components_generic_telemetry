@@ -349,8 +349,11 @@ T2ERROR SendInterruptToTimeoutThread(char* profileName)
         tProfile = (SchedulerProfile *)Vector_At(profileList, index);
         if(profileName == NULL || (strcmp(profileName, tProfile->name) == 0)) {
             T2Info("Sending Interrupt signal to Timeout Thread of profile : %s\n", tProfile->name);
-            if(pthread_mutex_lock(&tProfile->tMutex) != 0){
-                 T2Error("tProfile Mutex locking failed\n");
+            int mutex_return = pthread_mutex_trylock(&tProfile->tMutex);
+	    if(mutex_return != 0){
+                 T2Error("tProfile Mutex locking failed : %d \n",mutex_return);
+		 if(mutex_return == EBUSY)
+		    T2Error("tProfile Mutex is Busy, already the report generation might be in progress \n");
                  return T2ERROR_FAILURE;
             }
             pthread_cond_signal(&tProfile->tCond);
